@@ -138,7 +138,7 @@
         }
     </script>
 
-    <style>
+   <style>
         .hide-scroll-bar::-webkit-scrollbar { display: none; }
         .hide-scroll-bar { -ms-overflow-style: none; scrollbar-width: none; }
         
@@ -359,7 +359,7 @@
             </div>
         </div>
     </div>
-
+    
     <!-- HERO SECTION -->
     <header class="relative pt-12 pb-24 lg:pt-20 lg:pb-32 overflow-hidden bg-brand-purpleDark">
         <!-- Background Elements -->
@@ -1790,35 +1790,31 @@
         },
 
         renderContent() {
-                const content = this.texts[this.state.mode];
-                const container = document.getElementById('exit-content');
-                if(!container) return;
+            const content = this.texts[this.state.mode];
+            const container = document.getElementById('exit-content');
+            if(!container) return; // Segurança
 
-                // O Botão agora utiliza bg-brand-success (Verde) e btn-pulse-green para máxima conversão
-                const html = `
-                    <div class="exit-badge">${content.badge}</div>
-                    <h3 class="text-2xl font-black text-white mb-2 leading-tight uppercase">${content.headline}</h3>
-                    <p class="text-gray-400 text-sm mb-4 leading-relaxed">${content.subhead}</p>
-                    
-                    <div class="exit-price-box">
-                        <div class="flex justify-center items-center gap-4">
-                            <span class="line-through text-gray-500 text-lg">R$ 97,00</span>
-                            <i class="fas fa-arrow-right text-brand-cyan text-xs"></i>
-                            <span class="text-4xl font-black text-brand-success drop-shadow-sm">R$ 67,00</span>
-                        </div>
+            const html = `
+                <div class="exit-badge">${content.badge}</div>
+                <h3 class="exit-headline">${content.headline}</h3>
+                <p class="exit-subhead">${content.subhead}</p>
+                
+                <div class="exit-price-box">
+                    <div class="flex justify-center items-center gap-4">
+                        <span class="price-old">R$ 97,00</span>
+                        <i class="fas fa-arrow-right text-gray-500 text-sm"></i>
+                        <span class="price-new">R$ 67,00</span>
                     </div>
+                </div>
 
-                    <a href="${LINK_CHECKOUT_PROMO}" 
-                       id="btn-antifuga-promo" 
-                       class="btn-pulse-green block w-full bg-brand-success hover:bg-green-600 text-white font-black py-5 rounded-2xl shadow-green-glow transition-all uppercase tracking-tighter text-lg md:text-xl track-cta" 
-                       target="_blank">
-                        ${content.cta} <i class="fas fa-lock ml-2 text-sm opacity-50"></i>
-                    </a>
-                    
-                    <p class="text-[10px] text-gray-500 mt-5 uppercase font-bold tracking-widest">${content.footer}</p>
-                `;
-                container.innerHTML = html;
-            },
+                <a href="${LINK_CHECKOUT_PROMO}" id="btn-antifuga-promo" class="exit-cta-btn track-cta" target="_blank">
+                    ${content.cta} <i class="fas fa-lock ml-2"></i>
+                </a>
+                
+                <p class="exit-timer">${content.footer}</p>
+            `;
+            container.innerHTML = html;
+        },
 
         trigger() {
             if (this.state.triggered || sessionStorage.getItem('exit_shown')) return;
